@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>ESSIO PARIS — 본질만 남긴 아름다움</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --paper:#fbf9f6; --white:#fff; --ink:#1a1712; --ink-2:#4c463c;
+    --stone:#8d8172; --line:#e6ded2; --bronze:#a3855c; --charcoal:#171410;
+    --ivory:#f3ecdf; --sand:#e9dfcd; --black:#211d18; --nude:#d8bfa4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+  .serif{font-family:"Cormorant Garamond","Noto Serif KR",serif}
+  .kr-serif{font-family:"Noto Serif KR",serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  /* ── header ─────────────────────────────── */
+  .topbar{background:var(--charcoal);color:#e9e1d2;text-align:center;
+    font-size:11.5px;letter-spacing:.22em;padding:9px 16px}
+  .topbar b{color:#fff;font-weight:600}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,249,246,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+  header.scrolled{box-shadow:0 10px 30px rgba(26,23,18,.08)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .wordmark{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;letter-spacing:.34em;padding-left:.34em;line-height:1}
+  nav.main{display:flex;gap:34px;font-size:14px;font-weight:500}
+  nav.main a{padding:10px 2px;position:relative}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:0;background:var(--ink);transition:width .25s}
+  nav.main a:hover::after{width:100%}
+  .head-right{display:flex;align-items:center;gap:18px;font-size:12px;letter-spacing:.18em;color:var(--ink-2)}
+  .wish-count{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 4px}
+  .wish-count svg{width:18px;height:18px}
+  .wish-count .n{background:var(--ink);color:#fff;border-radius:999px;min-width:20px;height:20px;
+    display:inline-grid;place-items:center;font-size:11px;letter-spacing:0;padding:0 5px}
+
+  /* ── hero ───────────────────────────────── */
+  .hero{position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(88vh,880px)}
+  .hero-grid>*{min-width:0}
+  .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:72px 24px 72px max(24px,calc((100vw - 1240px)/2 + 24px));position:relative;z-index:2;min-width:0}
+  .hero-copy .season{font-size:12px;letter-spacing:.34em;color:var(--bronze);font-weight:600;margin:0 0 26px}
+  .hero-copy h1{font-family:"Noto Serif KR",serif;font-weight:500;font-size:clamp(34px,5.2vw,64px);
+    line-height:1.28;letter-spacing:-.01em;margin:0 0 8px;word-break:keep-all;overflow-wrap:break-word}
+  .hero-copy h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:.01em}
+  .hero-copy .lead{color:var(--ink-2);font-size:16.5px;line-height:1.85;max-width:44ch;margin:20px 0 38px;word-break:keep-all}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 30px;border-radius:999px;
+    font-size:14.5px;font-weight:600;letter-spacing:.04em;transition:transform .2s,background .2s,color .2s}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000;transform:translateY(-1px)}
+  .btn-line{border:1px solid #cfc4b2;color:var(--ink)}
+  .btn-line:hover{border-color:var(--ink)}
+  .hero-meta{display:flex;gap:0;margin-top:56px;border-top:1px solid var(--line);max-width:520px}
+  .hero-meta div{flex:1;padding:18px 18px 0 0}
+  .hero-meta div+div{padding-left:18px;border-left:1px solid var(--line)}
+  .hero-meta .k{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;letter-spacing:.08em}
+  .hero-meta .v{font-size:12.5px;color:var(--stone);margin-top:2px}
+  .hero-img{position:relative;min-height:560px}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .hero-img figcaption{position:absolute;left:22px;bottom:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);
+    padding:12px 18px;border-radius:14px;font-size:12.5px;line-height:1.5}
+  .hero-img figcaption b{display:block;font-size:13.5px}
+  .hero-img figcaption span{color:var(--stone)}
+  .hero-ghost{position:absolute;z-index:1;left:-.06em;bottom:-.32em;font-family:"Cormorant Garamond",serif;
+    font-size:clamp(150px,24vw,340px);font-weight:600;letter-spacing:.06em;line-height:1;color:transparent;
+    -webkit-text-stroke:1px rgba(163,133,92,.28);pointer-events:none;user-select:none}
+
+  /* ── marquee ────────────────────────────── */
+  .marquee{border-block:1px solid var(--line);background:var(--white);overflow:hidden;padding:16px 0}
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:slide 30s linear infinite;
+    font-family:"Cormorant Garamond",serif;font-size:19px;letter-spacing:.3em;color:var(--ink-2);white-space:nowrap}
+  .marquee-track i{color:var(--bronze);font-style:normal}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ── sections ───────────────────────────── */
+  section{padding:104px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:44px}
+  .sec-head .en{font-size:12px;letter-spacing:.34em;color:var(--bronze);font-weight:600;margin:0 0 14px}
+  .sec-head h2{font-family:"Noto Serif KR",serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.35;margin:0;word-break:keep-all}
+  .sec-head p{color:var(--ink-2);max-width:46ch;margin:0;word-break:keep-all}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+  .filters button{min-height:44px;padding:10px 22px;border:1px solid #d8cdbb;border-radius:999px;
+    font-size:14px;font-weight:500;background:var(--white);transition:all .2s}
+  .filters button:hover{border-color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(26,23,18,.10)}
+  .card[hidden]{display:none}
+  .card-visual{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ivory)}
+  .card-visual .shot{position:absolute;inset:0;background-image:url("extracted-1.webp");
+    background-repeat:no-repeat;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+  .card:hover .shot{transform:scale(1.05)}
+  .shot-a{background-size:cover;background-position:center 18%}
+  .shot-b{background-size:230%;background-position:58% 34%}
+  .shot-c{background-size:260%;background-position:44% 58%}
+  .shot-d{background-size:200%;background-position:30% 72%}
+  .shot-e{background-size:280%;background-position:72% 46%}
+  .shot-f{background-size:190%;background-position:52% 88%}
+  .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px}
+  .panel .p-no{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;opacity:.75}
+  .panel .p-en{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3vw,40px);font-weight:500;letter-spacing:.16em;line-height:1.25}
+  .panel .p-line{width:44px;height:1px;background:currentColor;opacity:.55}
+  .panel .p-sub{font-size:12.5px;letter-spacing:.24em;opacity:.8}
+  .panel-black{background:linear-gradient(150deg,#2b2620,#171410 70%);color:#efe8da}
+  .panel-sand{background:linear-gradient(150deg,#efe3cd,#dcc7a4 75%);color:#4c3f2a}
+  .panel-white{background:linear-gradient(150deg,#ffffff,#efe9dc 80%);color:#4c463c}
+  .panel-ivory{background:linear-gradient(150deg,#f8f1e2,#e8dcc2 75%);color:#57492f}
+  .panel-nude{background:linear-gradient(150deg,#e8d3ba,#cdb091 80%);color:#4a3826}
+  .tag{position:absolute;top:16px;left:16px;z-index:2;background:rgba(23,20,16,.85);color:#f3ecdf;
+    font-size:10.5px;font-weight:600;letter-spacing:.22em;padding:6px 12px;border-radius:999px}
+  .heart{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);transition:transform .15s}
+  .heart:active{transform:scale(.9)}
+  .heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8}
+  .heart[aria-pressed="true"] svg{fill:#b3543f;stroke:#b3543f}
+  .card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-body .en{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.22em;color:var(--bronze);font-weight:600}
+  .card-body h3{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card-body .desc{font-size:14px;color:var(--ink-2);line-height:1.7;margin:2px 0 0;word-break:keep-all}
+  .card-foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .swatches{display:flex;gap:8px}
+  .swatch{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+  .swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(26,23,18,.18);display:block;transition:box-shadow .15s}
+  .swatch[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--ink)}
+  .color-name{font-size:13px;color:var(--stone);text-align:right}
+  .color-name b{display:block;color:var(--ink);font-size:13.5px}
+
+  /* story / dark */
+  .story{background:var(--charcoal);color:#efe8da}
+  .story .sec-head h2{color:#fff}
+  .story .sec-head p{color:#b9ae9a}
+  .story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+  .logo-card{background:#fff;border-radius:20px;padding:44px 36px;text-align:center}
+  .logo-card img{margin:0 auto;max-width:300px;width:100%}
+  .logo-card p{color:var(--stone);font-size:13px;letter-spacing:.14em;margin:22px 0 0}
+  .principles{display:grid;gap:0}
+  .principle{display:grid;grid-template-columns:72px 1fr;gap:22px;padding:30px 0;border-top:1px solid rgba(239,232,218,.16)}
+  .principle:last-child{border-bottom:1px solid rgba(239,232,218,.16)}
+  .principle .no{font-family:"Cormorant Garamond",serif;font-size:34px;font-style:italic;color:var(--bronze);line-height:1.1}
+  .principle h3{margin:0 0 8px;font-size:20px;font-weight:600;color:#fff}
+  .principle p{margin:0;color:#c6bba6;font-size:15px;line-height:1.8;word-break:keep-all}
+
+  /* fabric */
+  .fabric-list{border-top:1px solid var(--line)}
+  .fabric{display:grid;grid-template-columns:220px 1fr 1.4fr;gap:32px;align-items:center;
+    padding:34px 8px;border-bottom:1px solid var(--line)}
+  .fabric .chip{height:96px;border-radius:16px}
+  .chip-silk{background:linear-gradient(120deg,#f7f0e0,#e7d9bd 45%,#fbf6ea 70%,#dfcda6)}
+  .chip-modal{background:linear-gradient(120deg,#e6d5c0,#d3bda0 50%,#eee0cd)}
+  .chip-cotton{background:linear-gradient(120deg,#ffffff,#ece7dd 55%,#f8f5ef)}
+  .fabric h3{margin:0;font-size:21px;font-weight:600}
+  .fabric h3 span{display:block;font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.24em;color:var(--bronze);font-weight:600;margin-bottom:4px}
+  .fabric p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.8;word-break:keep-all}
+
+  /* fit finder */
+  .fit{background:var(--white);border-block:1px solid var(--line)}
+  .fit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .fit label{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;margin:26px 0 12px}
+  .fit label:first-child{margin-top:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{min-width:56px;min-height:48px;padding:10px 16px;border:1px solid #d8cdbb;border-radius:14px;
+    font-size:15px;font-weight:500;background:var(--paper);transition:all .15s}
+  .chips button:hover{border-color:var(--ink)}
+  .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .fit-result{background:var(--charcoal);color:#efe8da;border-radius:22px;padding:38px 34px;position:sticky;top:100px}
+  .fit-result .en{font-size:11.5px;letter-spacing:.3em;color:var(--bronze);font-weight:600;margin:0 0 16px}
+  .fit-result .size{font-family:"Cormorant Garamond",serif;font-size:76px;font-weight:500;line-height:1;color:#fff;margin:0}
+  .fit-result .size small{font-size:22px;color:#b9ae9a;letter-spacing:.1em}
+  .fit-result p{color:#c6bba6;font-size:15px;line-height:1.85;margin:20px 0 0;word-break:keep-all}
+  .fit-result .pick{margin-top:26px;padding-top:22px;border-top:1px solid rgba(239,232,218,.16);font-size:14px}
+  .fit-result .pick b{color:#fff}
+
+  /* lookbook */
+  .look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .look{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--ivory)}
+  .look .shot{position:absolute;inset:0;background-image:url("extracted-1.webp");background-repeat:no-repeat}
+  .look figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;color:#fff;
+    background:linear-gradient(transparent,rgba(23,20,16,.62));font-size:14px}
+  .look figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:19px;letter-spacing:.18em;font-weight:600}
+  figure{margin:0}
+
+  footer{background:var(--charcoal);color:#b9ae9a;padding:72px 0 56px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  footer .wordmark{color:#fff;font-size:36px}
+  footer .slogan{font-family:"Noto Serif KR",serif;color:#efe8da;font-size:17px;margin:16px 0 0}
+  footer nav{display:flex;gap:28px;font-size:14px}
+  footer nav a{padding:10px 2px}
+  footer nav a:hover{color:#fff}
+  .foot-note{margin-top:52px;padding-top:24px;border-top:1px solid rgba(239,232,218,.14);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .marquee-track{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .card,.card-visual .shot,.btn{transition:none}
+  }
+
+  @media (max-width:960px){
+    .grid,.look-grid{grid-template-columns:repeat(2,1fr)}
+    .story-grid,.fit-grid{grid-template-columns:1fr;gap:44px}
+    .fit-result{position:static}
+    .fabric{grid-template-columns:140px 1fr}
+    .fabric p{grid-column:1/-1}
+    nav.main{display:none}
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-copy{padding:56px 24px 44px;order:2}
+    .hero-img{order:1;min-height:0;aspect-ratio:4/4.6}
+    .hero-meta{margin-top:40px}
+  }
+  @media (max-width:600px){
+    section{padding:72px 0}
+    .grid,.look-grid{grid-template-columns:1fr}
+    .card-visual{aspect-ratio:4/3.4}
+    .head-right .season-tag{display:none}
+    .hero-copy h1{font-size:31px}
+    .hero-copy .season{letter-spacing:.22em;font-size:11px}
+    .hero-meta div{padding-right:10px}
+    .hero-meta div+div{padding-left:10px}
+    .hero-meta .k{font-size:17px}
+    .principle{grid-template-columns:52px 1fr;gap:14px}
+    .fabric{grid-template-columns:1fr;gap:18px}
+    .fabric .chip{height:72px}
+    .fit-result .size{font-size:60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>ESSIO · PARIS</b>&nbsp;&nbsp;본질만 남긴, 가장 고급스러운 편안함</div>
+
+<header id="header">
+  <div class="wrap head-in">
+    <a class="wordmark" href="#top" aria-label="ESSIO 홈">ESSIO</a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#collection">컬렉션</a>
+      <a href="#story">브랜드 스토리</a>
+      <a href="#fabric">소재</a>
+      <a href="#fit">핏 가이드</a>
+      <a href="#lookbook">룩북</a>
+    </nav>
+    <div class="head-right">
+      <span class="season-tag">PARIS · 2026 COLLECTION</span>
+      <span class="wish-count" aria-label="찜한 상품 수">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
+        <span class="n" id="wishN">0</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-ghost" aria-hidden="true">ESSIO</span>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="season">PARIS ATELIER · ESSENTIAL INNERWEAR</p>
+        <h1>본질만 남긴,<br />가장 고급스러운<br /><em>편안함</em></h1>
+        <p class="lead">좋은 속옷은 많은 장식이 필요하지 않습니다. ESSIO는 소재의 감촉, 몸에 맞는 핏, 오래 입어도 흐트러지지 않는 형태라는 본질에만 집중합니다. 옷 속에 입었을 때 가장 고급스럽게 느껴지는 속옷, 그것이 ESSIO입니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="#collection">컬렉션 보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-line" href="#story">브랜드 스토리</a>
+        </div>
+        <div class="hero-meta">
+          <div><div class="k">SILK</div><div class="v">피부에 닿는 첫 감촉</div></div>
+          <div><div class="k">MODAL</div><div class="v">하루 종일 부드럽게</div></div>
+          <div><div class="k">MINIMAL</div><div class="v">절제된 디자인</div></div>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <img src="extracted-1.webp" alt="아이보리 실크 슬립과 로브를 입은 ESSIO 모델" />
+        <figcaption><b>실크 슬립 &amp; 로브 세트</b><span>SIGNATURE — IVORY</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="en">THE COLLECTION</p>
+          <h2>덜어낼수록,<br />선명해지는 것들</h2>
+        </div>
+        <p>화려한 레이스 대신 절제된 라인으로. ESSIO의 컬렉션은 프리미엄 베이직 브라부터 실크·모달 세트까지, 매일의 옷차림 아래에서 가장 단정한 실루엣을 만듭니다.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="컬렉션 분류">
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="silk" aria-pressed="false">실크</button>
+        <button type="button" data-filter="modal" aria-pressed="false">모달</button>
+        <button type="button" data-filter="basic" aria-pressed="false">프리미엄 베이직</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="en">BRAND STORY</p>
+          <h2>ESSIO는 ‘Essential’,<br />본질에서 출발했습니다</h2>
+        </div>
+        <p>불필요한 장식은 덜어내고, 소재와 핏, 감촉이라는 가장 중요한 것만 남겼습니다. 유행은 지나가지만 본질적인 아름다움은 오래 남습니다.</p>
+      </div>
+      <div class="story-grid">
+        <div class="logo-card reveal">
+          <img src="extracted-2.jpeg" alt="ESSIO 로고" />
+          <p>PARIS · MINIMAL LUXURY INNERWEAR</p>
+        </div>
+        <div class="principles reveal">
+          <div class="principle">
+            <div class="no">01</div>
+            <div><h3>소재의 감촉</h3>
+            <p>실크와 모달처럼 피부에 가장 먼저 닿는 소재를 고릅니다. 입는 순간 느껴지는 부드러움이 ESSIO의 첫 번째 기준입니다.</p></div>
+          </div>
+          <div class="principle">
+            <div class="no">02</div>
+            <div><h3>몸에 맞는 핏</h3>
+            <p>몸을 억지로 바꾸지 않습니다. 자연스러운 곡선을 따라 부드럽게 감싸, 옷을 입었을 때 라인이 가장 예쁘게 정리되도록 설계합니다.</p></div>
+          </div>
+          <div class="principle">
+            <div class="no">03</div>
+            <div><h3>흐트러지지 않는 형태</h3>
+            <p>오래 입어도 처음의 형태를 유지하는 것. 절제된 디자인 속에 담긴 품격은 시간이 지나도 흐려지지 않습니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FABRIC -->
+  <section id="fabric">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="en">FABRIC</p>
+          <h2>소재가 곧 디자인입니다</h2>
+        </div>
+        <p>장식을 덜어낸 자리에는 소재의 질감이 남습니다. ESSIO가 선택한 세 가지 소재를 소개합니다.</p>
+      </div>
+      <div class="fabric-list reveal">
+        <div class="fabric">
+          <div class="chip chip-silk" aria-hidden="true"></div>
+          <h3><span>SILK</span>실크</h3>
+          <p>빛에 따라 은은하게 흐르는 광택과 매끄러운 감촉. 슬립과 로브, 프리미엄 세트에 사용되어 특별한 날의 품격을 완성합니다.</p>
+        </div>
+        <div class="fabric">
+          <div class="chip chip-modal" aria-hidden="true"></div>
+          <h3><span>MODAL</span>모달</h3>
+          <p>너도밤나무에서 온 부드러운 섬유로, 세탁 후에도 감촉이 오래 유지됩니다. 매일 입는 데일리 세트의 중심 소재입니다.</p>
+        </div>
+        <div class="fabric">
+          <div class="chip chip-cotton" aria-hidden="true"></div>
+          <h3><span>PREMIUM COTTON</span>프리미엄 코튼</h3>
+          <p>통기성과 흡습성이 뛰어나 사계절 편안하게. 베이직 라인의 기본이 되는, 가장 정직한 소재입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section class="fit" id="fit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="en">FIT GUIDE</p>
+          <h2>나의 핏 찾기</h2>
+        </div>
+        <p>언더바스트 둘레와 컵 사이즈를 선택하면 ESSIO 추천 사이즈와 어울리는 라인을 안내해 드립니다.</p>
+      </div>
+      <div class="fit-grid">
+        <div>
+          <label>언더바스트 둘레 (cm)</label>
+          <div class="chips" id="bandChips" role="group" aria-label="언더바스트 둘레"></div>
+          <label>컵 사이즈</label>
+          <div class="chips" id="cupChips" role="group" aria-label="컵 사이즈"></div>
+          <label>선호하는 착용감</label>
+          <div class="chips" id="feelChips" role="group" aria-label="선호하는 착용감"></div>
+        </div>
+        <div class="fit-result" aria-live="polite">
+          <p class="en">YOUR ESSIO SIZE</p>
+          <p class="size"><span id="fitSize">75B</span> <small id="fitFeel">데일리 핏</small></p>
+          <p id="fitDesc">가장 많은 분들이 선택하는 표준 핏입니다. 와이어의 지지력과 부드러운 감촉의 균형이 좋아 하루 종일 편안합니다.</p>
+          <p class="pick">추천 라인 — <b id="fitPick">에센셜 몰드 브라</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section id="lookbook">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="en">LOOKBOOK</p>
+          <h2>조용하지만, 선명하게</h2>
+        </div>
+        <p>창가의 아침 빛처럼 담담하게. ESSIO의 룩은 드러내지 않아도 충분히 아름답습니다.</p>
+      </div>
+      <div class="look-grid">
+        <figure class="look reveal">
+          <div class="shot" style="background-size:cover;background-position:center 14%"></div>
+          <figcaption><b>LOOK 01</b>실크 슬립 드레스 — 아이보리</figcaption>
+        </figure>
+        <figure class="look reveal">
+          <img src="prod-04-silk-camisole.png" alt="실크 캐미솔 세트 룩북" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+          <figcaption><b>LOOK 02</b>실크 캐미솔, 절제된 넥라인</figcaption>
+        </figure>
+        <figure class="look reveal">
+          <img src="prod-06-modal-lounge.png" alt="모달 라운지 세트 룩북" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+          <figcaption><b>LOOK 03</b>모달 라운지, 아침의 여유</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="wordmark">ESSIO</div>
+        <p class="slogan">본질만 남긴, 가장 고급스러운 편안함</p>
+      </div>
+      <nav aria-label="푸터 메뉴">
+        <a href="#collection">컬렉션</a>
+        <a href="#story">브랜드 스토리</a>
+        <a href="#fabric">소재</a>
+        <a href="#fit">핏 가이드</a>
+        <a href="#lookbook">룩북</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 ESSIO. All rights reserved.</span>
+      <span>PARIS · ESSENTIAL · MINIMAL · TIMELESS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* header shadow */
+  var header = document.getElementById('header');
+  addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', scrollY > 8);
+  }, {passive:true});
+
+  /* marquee */
+  var words = ['ESSIO PARIS','ESSENTIAL','SILK','MODAL','MINIMAL FIT','QUIET LUXURY'];
+  var track = document.getElementById('marquee');
+  var seq = words.map(function(w){ return '<span>'+w+'</span><i>✦</i>'; }).join('');
+  track.innerHTML = seq + seq;
+
+  /* catalog data */
+  var COLORS = {
+    ivory:{name:'아이보리', hex:'#f1e8d8'},
+    black:{name:'블랙', hex:'#26221d'},
+    nude:{name:'누드 베이지', hex:'#d8bfa4'},
+    white:{name:'퓨어 화이트', hex:'#ffffff'},
+    sand:{name:'샌드', hex:'#e3d3b8'}
+  };
+  var PRODUCTS = [
+    {cat:'silk', tag:'SIGNATURE', img:'extracted-1.webp', en:'SILK SLIP & ROBE', name:'실크 슬립 & 로브 세트',
+     desc:'몸의 곡선을 따라 흐르는 실크 슬립과 가볍게 걸치는 로브. ESSIO의 시그니처 룩입니다.',
+     colors:['ivory','black','nude']},
+    {cat:'basic', tag:'BEST', img:'prod-02-mold-bra.png', en:'ESSENTIAL MOLD BRA', name:'에센셜 몰드 브라',
+     desc:'장식 없이 매끄러운 컵 라인으로 옷태를 가장 단정하게 정리해 주는 프리미엄 베이직.',
+     colors:['black','nude','white']},
+    {cat:'modal', tag:'DAILY', img:'prod-03-modal-set.png', en:'MODAL COMFORT SET', name:'모달 컴포트 세트',
+     desc:'노와이어의 편안함과 모달의 부드러운 감촉. 매일 손이 가는 데일리 세트입니다.',
+     colors:['nude','ivory','black']},
+    {cat:'silk', tag:'NEW', img:'prod-04-silk-camisole.png', en:'SILK CAMISOLE SET', name:'실크 캐미솔 세트',
+     desc:'얇은 스트랩과 절제된 넥라인, 실크 특유의 은은한 광택이 고급스러움을 완성합니다.',
+     colors:['ivory','sand','black']},
+    {cat:'basic', tag:'ESSENTIAL', img:'prod-05-minimal-brief.png', en:'MINIMAL BRIEF', name:'미니멀 브리프',
+     desc:'봉제선을 최소화해 옷 속에 입어도 라인이 드러나지 않는 ESSIO의 기본 팬티.',
+     colors:['white','nude','black']},
+    {cat:'modal', tag:'TIMELESS', img:'prod-06-modal-lounge.png', en:'MODAL LOUNGE SET', name:'모달 라운지 세트',
+     desc:'집에서의 시간까지 품격 있게. 흐르는 듯 부드러운 모달 소재의 라운지 세트입니다.',
+     colors:['sand','ivory','nude']}
+  ];
+
+  var grid = document.getElementById('grid');
+  var wishN = document.getElementById('wishN');
+  var wish = 0;
+
+  PRODUCTS.forEach(function(p, idx){
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.cat = p.cat;
+    var sw = p.colors.map(function(c, i){
+      return '<button type="button" class="swatch" data-color="'+c+'" aria-pressed="'+(i===0)+'" aria-label="'+COLORS[c].name+' 색상 선택"><i style="background:'+COLORS[c].hex+'"></i></button>';
+    }).join('');
+    var visual = '<img src="'+p.img+'" alt="'+p.name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;" loading="lazy">';
+    card.innerHTML =
+      '<div class="card-visual">' +
+        visual +
+        '<span class="tag">'+p.tag+'</span>' +
+        '<button type="button" class="heart" aria-pressed="false" aria-label="'+p.name+' 찜하기">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="en">'+p.en+'</div>' +
+        '<h3>'+p.name+'</h3>' +
+        '<p class="desc">'+p.desc+'</p>' +
+        '<div class="card-foot">' +
+          '<div class="swatches">'+sw+'</div>' +
+          '<div class="color-name">COLOR<b>'+COLORS[p.colors[0]].name+'</b></div>' +
+        '</div>' +
+      '</div>';
+
+    card.querySelector('.heart').addEventListener('click', function(){
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', String(!on));
+      wish += on ? -1 : 1;
+      wishN.textContent = wish;
+    });
+    card.querySelectorAll('.swatch').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        card.querySelectorAll('.swatch').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true');
+        card.querySelector('.color-name b').textContent = COLORS[btn.dataset.color].name;
+      });
+    });
+    grid.appendChild(card);
+  });
+
+  /* filters */
+  document.querySelectorAll('.filters button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filters button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.dataset.filter;
+      grid.querySelectorAll('.card').forEach(function(card){
+        card.hidden = !(f === 'all' || card.dataset.cat === f);
+      });
+    });
+  });
+
+  /* fit finder */
+  var state = {band:'75', cup:'B', feel:'daily'};
+  var FEELS = {
+    daily:{label:'데일리 핏', pick:'에센셜 몰드 브라',
+      desc:'가장 많은 분들이 선택하는 표준 핏입니다. 와이어의 지지력과 부드러운 감촉의 균형이 좋아 하루 종일 편안합니다.'},
+    comfort:{label:'컴포트 핏', pick:'모달 컴포트 세트',
+      desc:'조임 없이 부드럽게 감싸는 착용감을 선호하신다면 노와이어 모달 라인이 잘 맞습니다. 한 사이즈 여유 있게 선택해도 좋습니다.'},
+    silk:{label:'실크 핏', pick:'실크 슬립 & 로브 세트',
+      desc:'몸의 곡선을 따라 자연스럽게 흐르는 실루엣을 선호하신다면 실크 라인이 잘 맞습니다. 스트랩 조절로 핏을 세밀하게 맞출 수 있습니다.'}
+  };
+  function chips(id, values, key){
+    var box = document.getElementById(id);
+    values.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = v.label;
+      b.setAttribute('aria-pressed', String(state[key] === v.value));
+      b.addEventListener('click', function(){
+        state[key] = v.value;
+        box.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+        renderFit();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderFit(){
+    var f = FEELS[state.feel];
+    document.getElementById('fitSize').textContent = state.band + state.cup;
+    document.getElementById('fitFeel').textContent = f.label;
+    document.getElementById('fitDesc').textContent = f.desc;
+    document.getElementById('fitPick').textContent = f.pick;
+  }
+  chips('bandChips', ['70','75','80','85','90'].map(function(v){return {value:v,label:v};}), 'band');
+  chips('cupChips', ['A','B','C','D','E'].map(function(v){return {value:v,label:v+'컵'};}), 'cup');
+  chips('feelChips', [
+    {value:'daily',label:'단정한 데일리'},
+    {value:'comfort',label:'조임 없는 편안함'},
+    {value:'silk',label:'흐르는 실루엣'}
+  ], 'feel');
+  renderFit();
+
+  /* reveal on scroll */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+})();
+</script>
+</body>
+</html>
